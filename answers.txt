@@ -1,48 +1,11 @@
-CSE233 - Operating Systems - Assignment 2 (Lab 5) Answers
+CSE233 - Assignment 2 Answers
 
-PART 1: CODE EXAMPLES EXPLAINED
+Ex1 (fork): creates a child process; returns 0 in child, PID in parent.
+Ex2 (sleep 300 &): runs in background; jobs lists it.
+Ex3 (kill): ps finds PID, kill terminates it.
+Ex4 (STOP/CONT): pauses and resumes a process.
+Ex5 (linker): joins file1.c and file2.c into one program.
+Ex6 (ldd): lists shared libraries (libc.so.6, ld-linux).
 
-Exercise 1 - process_creation.c (fork)
-- stdio.h provides printf; unistd.h provides fork() and getpid().
-- fork() creates a new process (the child) that is a copy of the calling process (the parent). Both continue from the next line.
-- fork() return value: 0 in the child, the child's PID (>0) in the parent, and a negative value if it failed.
-- The if / else if / else prints a different message in the child, in the parent, or on failure, each with its own PID from getpid().
-- The order of the two lines can vary because the OS scheduler decides which process runs first.
-
-Exercise 2 - Background processes
-- sleep 300 & runs sleep for 300 seconds in the background so the terminal stays free.
-- jobs lists the background jobs of the current shell.
-
-Exercise 3 - Stopping a process
-- ps aux | grep sleep finds the PID of the sleep process.
-- kill <PID> sends SIGTERM to terminate it.
-- Running ps aux | grep sleep again verifies it is gone.
-
-Exercise 4 - Pausing and resuming
-- kill -STOP <PID> sends SIGSTOP and pauses the process (jobs shows Stopped).
-- kill -CONT <PID> sends SIGCONT and resumes it (jobs shows Running).
-
-Exercise 5 - file1.c and file2.c (linker)
-- file1.c defines hello(). file2.c only declares hello() and calls it from main().
-- Each file is compiled to an object file; file2's object has an unresolved reference to hello. The linker resolves it using file1's definition and produces one executable (output_program).
-- Task observation: after modifying the message in file1.c and recompiling, the new message appeared. Compiling file2.c alone gives: undefined reference to hello, which shows the linker is what connects separate files.
-
-Exercise 6 - simple_program.c (loader)
-- A simple program that prints one line with printf.
-- ldd simple_program shows the shared libraries loaded at run time: linux-vdso.so.1 (kernel-provided virtual library), libc.so.6 (C standard library containing printf), and ld-linux-x86-64.so.2 (the dynamic loader).
-
-PART 2: JOB OF THE LINKER
-The linker takes object files (.o) produced by the compiler plus libraries and combines them into one executable. Its main jobs:
-1. Symbol resolution: match each use of a function or variable with its definition in another file or library.
-2. Relocation: assign final addresses to code and data and fix references to them.
-3. Merge sections (code, data, bss) from all object files.
-4. Report errors such as undefined reference or multiple definition.
-5. Static linking copies library code into the executable; dynamic linking only records which shared libraries are needed.
-
-PART 3: JOB OF THE LOADER
-The loader is the part of the operating system that prepares an executable to run. When a program starts, the loader:
-1. Reads the executable from disk and checks its format (ELF on Linux).
-2. Allocates memory and copies the code and data segments into it.
-3. Loads the required shared libraries (for example libc.so.6) and resolves dynamic symbols.
-4. Sets up the stack, heap, arguments and environment variables.
-5. Jumps to the program's entry point so execution starts.
+Linker: combines object files into one executable and resolves function references.
+Loader: loads the executable into memory and starts it.
