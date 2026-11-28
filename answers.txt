@@ -9,3 +9,12 @@ Ex6 (ldd): lists shared libraries (libc.so.6, ld-linux).
 
 Linker: combines object files into one executable and resolves function references.
 Loader: loads the executable into memory and starts it.
+
+Files:
+process_creation.c: creates a child process with fork() and prints parent and child PIDs.
+file1.c: defines the function hello() which prints a message.
+file2.c: contains main() which calls hello() from file1.c.
+simple_program.c: prints one line; used with ldd to see shared libraries.
+
+Makefile:
+all builds the three programs with gcc -Wall. run builds and runs them (and ldd). clean deletes the executables.
